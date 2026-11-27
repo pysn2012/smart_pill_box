@@ -146,23 +146,6 @@ button:
       - lambda: id(med_target_slot) = 0;
       - script.execute: med_alarm_on
 
-  # 【临时诊断】转向测试：第1次按=前进800步，第2次按=后退800步，交替。
-  # 两次物理转向应该相反（一次顺一次逆）：
-  #   - 若两次转向相同 → DIR 信号没到驱动板，查 GPIO10→TMC2209 DIR 接线
-  #   - 若两次转向相反 → DIR 通道正常，切 inverted: true 即可换向
-  # 测完请重启设备（本测试不经过 med_steps_pos 位置镜像，会失步）
-  - platform: template
-    name: 转向测试 Test
-    icon: mdi:debug-step-over
-    on_press:
-      - stepper.set_target:
-          id: med_stepper
-          target: !lambda |-
-            static bool forward = true;
-            int32_t t = id(med_stepper).current_position + (forward ? 800 : -800);
-            forward = !forward;
-            return t;
-
   - platform: template
     name: 清空吃药设置
     icon: mdi:eraser

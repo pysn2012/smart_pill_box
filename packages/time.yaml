@@ -14,12 +14,4 @@ time:
     on_time_sync:
       - script.execute: med_scan
 
-# ---- 备用时间源（可选）----
-# 想同时保留 HA 作为后备：
-#   1) 上面 sntp 的 id 改成 sntp_time
-#   2) 解开下面的 homeassistant 平台
-#   3) mode-day.yaml / mode-week.yaml 的 lambda 首行改成：
-#        ESPTime now = id(sntp_time).now();
-#        if (!now.is_valid()) now = id(ha_time).now();
-#  - platform: homeassistant
-#    id: ha_time
+
